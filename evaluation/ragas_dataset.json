@@ -1,62 +1,42 @@
 [
   {
-    "source": "AgentSurvey.pdf",
-    "question": "How does the AgentAI survey describe AgentAI, and what capabilities does it say AgentAI can improve?",
-    "ground_truth": "AgentAI is an approach within distributed AI in which autonomous agents work individually or collaboratively in decentralized environments to solve challenging problems. The survey says it can enhance scalability, robustness, and flexibility through communication, learning, and decision-making capabilities."
+    "source": "PMC9364021.xml",
+    "question": "How does ultrasonic-assisted pH shift treatment change the solubility and foaming of perilla protein isolate?",
+    "ground_truth": "Ultrasonic-assisted pH shift treatment (pH 10 and 12) raised the solubility of perilla protein isolate above 90%, at least 2 times that of untreated protein and 1.4 times that of ultrasound-only protein, and increased foamability by at least 1.2 times while giving good emulsifying stability."
   },
   {
-    "source": "AgentSurvey.pdf",
-    "question": "What is distinctive about the multi-domain taxonomy and autonomy analysis in the AgentAI survey?",
-    "ground_truth": "The survey presents a cross-domain taxonomy covering AgentAI research across nine sectors and analyzes both non-autonomous and fully autonomous AgentAI systems within a unified framework."
+    "source": "PMC9364021.xml",
+    "question": "What structural changes explain the better emulsifying and foaming properties of perilla protein after ultrasonic-assisted pH shift?",
+    "ground_truth": "The treatment broke large aggregates into tiny particles, decreased alpha-helix and increased beta-sheet content, exposing hydrophobic groups and raising surface hydrophobicity; the smaller, more hydrophobic particles adsorbed faster and formed tighter, more elastic interfacial layers."
   },
   {
-    "source": "AgentSurvey.pdf",
-    "question": "How does the survey describe the progression of AgentAI from Industry 4.0 through Industries 5.0 and 6.0?",
-    "ground_truth": "It describes an evolution from automation in Industry 4.0 toward collaboration in Industry 5.0 and ultimately fully autonomous systems in Industry 6.0."
+    "source": "PMC7586397.xml",
+    "question": "At pH 3, are pea protein particles or pea protein molecules the main stabilizers of oil-in-water emulsions?",
+    "ground_truth": "Pea protein molecules are the primary stabilizers at pH 3. Protein particles could cover only 3.2% of the oil droplet surface, while protein molecules could cover 47%, so a Pickering mechanism by particles alone cannot explain the stability."
   },
   {
-    "source": "AgentSurvey.pdf",
-    "question": "Which open challenges and future directions does the AgentAI survey identify?",
-    "ground_truth": "The survey identifies real-time adaptability, context awareness, and agent autonomy as open challenges. It points toward human-centric systems in Industry 5.0 and fully autonomous cognitive frameworks in Industry 6.0."
+    "source": "PMC11007748.xml",
+    "question": "What ileal nitrogen digestibility and net postprandial protein utilization were measured for faba bean protein in healthy humans?",
+    "ground_truth": "Using intrinsically 15N-labeled faba bean in nine volunteers with nasoileal tubes, ileal nitrogen digestibility was 84.1% and net postprandial protein utilization was 64.7%, with postprandial deamination representing 19.2% of ingested nitrogen."
   },
   {
-    "source": "Glob Bus Org Exc - 2025 - Dwivedi - Agentic AI Systems  What It Is and Isn t.pdf",
-    "question": "How does the article distinguish traditional AI agents, generative AI, and agentic AI systems?",
-    "ground_truth": "Traditional AI agents operate within strict human-defined parameters on a few specific tasks. Generative AI creates content but is fundamentally reactive and lacks persistent goals or adaptation to environmental feedback. Agentic AI systems autonomously pursue complex goals using a closed-loop architecture with planning, memory, tools, and environmental input."
+    "source": "PMC13068643.xml",
+    "question": "How does ultrasonic pretreatment affect fibrillation of soy protein isolate and beta-conglycinin?",
+    "ground_truth": "Ultrasonic pretreatment accelerated fibrillation by enhancing nucleation, increasing the apparent rate constant of beta-conglycinin (7S) by 44% and of soy protein isolate by 67%; it reduced particle size, increased surface charge and shifted structure toward beta-sheets, improving solubility, emulsifying activity and viscosity."
   },
   {
-    "source": "Glob Bus Org Exc - 2025 - Dwivedi - Agentic AI Systems  What It Is and Isn t.pdf",
-    "question": "Which capabilities does the article identify as enabling agentic AI to complete complex goals?",
-    "ground_truth": "The article identifies planning, shared or dynamic memory, tool use, and multi-agent teamwork. It also describes continuous environmental input that allows systems to adapt toward challenging objectives."
+    "source": "PMC6736023.xml",
+    "question": "How does AllerCatPro predict the allergenic potential of a protein?",
+    "ground_truth": "AllerCatPro compares a protein's 3D structure and amino acid sequence with a dataset of 4180 known allergen sequences, using an improved hexamer hit rule (removing low-entropy peptides and requiring three or more hits), gluten-like repeat detection, and a B-cell epitope-like 3D surface similarity window instead of a linear sequence window."
   },
   {
-    "source": "Glob Bus Org Exc - 2025 - Dwivedi - Agentic AI Systems  What It Is and Isn t.pdf",
-    "question": "What major risks and responsible-adoption safeguards does the agentic AI article highlight?",
-    "ground_truth": "It highlights cascading errors, goal misalignment, and regulatory gaps. It emphasizes transparency, accountability, and human oversight for responsible adoption."
+    "source": "PMC10000644.xml",
+    "question": "What role does fermentation play in plant-based meat and dairy alternatives?",
+    "ground_truth": "Fermentation improves the sensory (organoleptic), nutritional and functional profiles of plant-based meat and dairy alternatives; precision fermentation helps deliver a meat- or dairy-like experience and high-value ingredients such as enzymes, fats, proteins and vitamins, and 3D printing can follow fermentation to mimic structure and texture."
   },
   {
-    "source": "Glob Bus Org Exc - 2025 - Dwivedi - Agentic AI Systems  What It Is and Isn t.pdf",
-    "question": "According to the article, which characteristics affect the level of risk from an agentic system?",
-    "ground_truth": "Risk is linked to how independently the system can make decisions, how independently it can act, and the limitations on what it can do and how its activities are defined."
-  },
-  {
-    "source": "cyber_risk_management_presentation (1) (1).pptx",
-    "question": "Which cyber threats are listed in the presentation?",
-    "ground_truth": "The listed threats are phishing attacks, malware and ransomware, data breaches, insider threats, and distributed denial-of-service (DDoS) attacks."
-  },
-  {
-    "source": "cyber_risk_management_presentation (1) (1).pptx",
-    "question": "What is the presentation's priority order for the five cyber risks?",
-    "ground_truth": "The order is data breach, ransomware attack, phishing attacks, DDoS attacks, and insider threats."
-  },
-  {
-    "source": "cyber_risk_management_presentation (1) (1).pptx",
-    "question": "Which risk mitigation strategies does the presentation recommend?",
-    "ground_truth": "The presentation recommends employee cybersecurity training, multi-factor authentication, antivirus and endpoint security, data encryption and access control, and regular backups."
-  },
-  {
-    "source": "cyber_risk_management_presentation (1) (1).pptx",
-    "question": "What are the steps in the presentation's incident response plan?",
-    "ground_truth": "The steps are detection, containment, eradication, recovery, and review and improvement."
+    "source": "PMC12385734.xml",
+    "question": "How does soy-pea co-precipitated protein differ from a physically blended soy-pea protein in structure and gel properties?",
+    "ground_truth": "Compared with the blend, the pH-driven co-precipitated soy-pea protein had less alpha-helix and beta-sheet and more random coil, smaller particle size (392.2 to 176.1 nm), higher absolute zeta potential, lower surface hydrophobicity and more disulfide bonds; it was more soluble and formed a more stable network with higher storage and loss moduli, giving superior gel properties."
   }
 ]

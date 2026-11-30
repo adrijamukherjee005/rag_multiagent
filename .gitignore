@@ -2,10 +2,13 @@
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 .env
+.playwright-mcp/
 data/chroma_db/
 data/sqlite/
 data/outputs/
+data/knowledge_graph/
 data/documents/*
 data/excel/*
 !data/documents/.gitkeep

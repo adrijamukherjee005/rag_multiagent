@@ -69,7 +69,7 @@ def collect_predictions(
             "reference": example["ground_truth"],
             "expected_source": example["source"],
             "response": str(result["answer"]),
-            "retrieved_contexts": [doc.page_content for doc, _ in retrieved],
+            "retrieved_contexts": result.get("contexts") or [doc.page_content for doc, _ in retrieved],
             "sources": result.get("sources", []),
         })
     return samples

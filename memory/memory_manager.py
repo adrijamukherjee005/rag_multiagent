@@ -1,17 +1,15 @@
 """
-Two layers of memory:
+Memory layer:
 
-1. `get_checkpointer()` — a LangGraph SqliteSaver used by the StateGraph so full
-   conversation state (messages, routing decisions, intermediate agent outputs)
-   persists across turns for a given `thread_id`. This gives multi-turn context.
-
-2. `SemanticCache` (in vectorstore/chroma_store.py) — a query -> answer cache checked
-   BEFORE routing. This is what actually prevents redundant RAG/SQL execution for
-   repeated or highly similar questions. Re-exported here for a single memory-layer
-   entrypoint used by the orchestrator.
+1. `get_checkpointer()` - a LangGraph SqliteSaver: per-thread conversation state
+   (messages) persists across turns and restarts and is used to resolve follow-ups.
+2. Semantic answer cache (vectorstore/chroma_store.py) - checked BEFORE planning so a
+   repeated or near-duplicate question is answered without re-running agents. Entries
+   are tied to the data version, so re-ingestion invalidates them automatically.
 """
 from __future__ import annotations
 
+import logging
 import sqlite3
 from functools import lru_cache
 
@@ -19,6 +17,8 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 
 from config.settings import settings
 from vectorstore.chroma_store import SemanticCache, get_cache_store
+
+logger = logging.getLogger(__name__)
 
 __all__ = ["get_checkpointer", "get_cache_store", "SemanticCache", "lookup_or_none", "store_result"]
 
@@ -29,10 +29,21 @@ def get_checkpointer() -> SqliteSaver:
     return SqliteSaver(conn)
 
 
-def lookup_or_none(query: str) -> dict | None:
-    """Convenience wrapper: returns a cached answer payload or None on a cache miss."""
-    return get_cache_store().lookup(query)
+def lookup_or_none(query: str, data_version: str) -> dict | None:
+    """Cached answer or None. The cache is an optimisation: any failure is a miss, never an error."""
+    if not settings.cache_enabled:
+        return None
+    try:
+        return get_cache_store().lookup(query, data_version)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("Semantic cache lookup failed (%s); continuing without cache.", e)
+        return None
 
 
-def store_result(query: str, payload: dict) -> None:
-    get_cache_store().store(query, payload)
+def store_result(query: str, payload: dict, data_version: str) -> None:
+    if not settings.cache_enabled:
+        return
+    try:
+        get_cache_store().store(query, payload, data_version)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("Semantic cache write failed: %s", e)

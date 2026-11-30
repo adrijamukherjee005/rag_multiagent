@@ -18,6 +18,7 @@ import pandas as pd
 
 from config.settings import settings
 from database.db_manager import get_engine
+from ingestion.versioning import bump_data_version
 
 logging.basicConfig(level=settings.log_level)
 logger = logging.getLogger(__name__)
@@ -38,7 +39,7 @@ def clean_columns(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def load_excel(path: Path) -> dict[str, pd.DataFrame]:
-    sheets = pd.read_excel(path, sheet_name=None, engine="openpyxl" if path.suffix == ".xlsx" else None)
+    sheets = pd.read_excel(path, sheet_name=None, engine="openpyxl" if path.suffix.lower() == ".xlsx" else None)
     return {sanitize_identifier(name): clean_columns(df) for name, df in sheets.items()}
 
 
@@ -67,10 +68,13 @@ def ingest_path(path: str, single_file: str | None = None, if_exists: str = "rep
         try:
             sheets = load_csv(f) if f.suffix.lower() == ".csv" else load_excel(f)
             for sheet_name, df in sheets.items():
-                table_name = sanitize_identifier(f"{f.stem}__{sheet_name}") if len(sheets) > 1 or f.suffix.lower() != ".csv" and sheet_name != "data" else sanitize_identifier(f.stem)
+                # CSV -> <file>; Excel -> <file>__<sheet> (one table per sheet)
                 if f.suffix.lower() == ".csv":
                     table_name = sanitize_identifier(f.stem)
+                else:
+                    table_name = sanitize_identifier(f"{f.stem}__{sheet_name}")
 
+                df = df.dropna(how="all").dropna(axis=1, how="all")
                 df.to_sql(table_name, engine, if_exists=if_exists, index=False)
                 created_tables.append(table_name)
                 logger.info("Loaded %s (sheet=%s) -> table `%s` (%d rows, %d cols)",
@@ -78,6 +82,8 @@ def ingest_path(path: str, single_file: str | None = None, if_exists: str = "rep
         except Exception as e:  # noqa: BLE001
             logger.error("Failed to ingest %s: %s", f, e)
 
+    if created_tables:
+        bump_data_version()
     logger.info("SQL ingestion complete. Tables created/updated: %s", created_tables)
     return created_tables
 
